@@ -23,6 +23,8 @@ export default function App() {
   const [isSearching, setIsSearching] = useState(false);
   const [recentCities, setRecentCities] = useState(() => loadRecentCities());
 
+  const currentYear = new Date().getFullYear();
+
   useEffect(() => {
     let active = true;
 
@@ -107,7 +109,7 @@ export default function App() {
               <img
                 src="/skycast-logo.png"
                 alt="SkyCast"
-                className="h-24 w-30 rounded-xl object-cover ring-1 ring-sky-400/30 shadow-lg shadow-sky-500/15"
+                className="h-20 w-26 rounded-xl object-cover ring-1 ring-sky-400/30 shadow-lg shadow-sky-500/15"
               />
             </a>
 
@@ -157,17 +159,24 @@ export default function App() {
           </div>
         )}
 
-        <footer className="mt-auto border-t border-white/10 pt-4 text-center text-xs text-slate-500">
-          Built by C-Tech Solutions • Weather data by{' '}
-          <a
-            href="https://open-meteo.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sky-400 hover:underline"
-          >
-            Open-Meteo
-          </a>{' '}
-          (CC BY 4.0)
+        <footer className="mt-auto border-t border-white/10 pt-5 text-center text-xs text-slate-400">
+          <div className="flex flex-col items-center gap-1.5">
+            <p className="font-medium text-slate-300">
+              &copy; {currentYear} SkyCast. All rights reserved.
+            </p>
+            <p className="text-slate-500">
+              Built by C-Tech Solutions &bull; Weather data by{' '}
+              <a
+                href="https://open-meteo.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sky-400 hover:underline"
+              >
+                Open-Meteo
+              </a>{' '}
+              (CC BY 4.0)
+            </p>
+          </div>
         </footer>
       </div>
     </div>

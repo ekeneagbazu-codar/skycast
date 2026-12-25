@@ -4,6 +4,7 @@ import { Layers, Play, Pause, MapPin, Radio } from 'lucide-react';
 import SurfaceCard from '../ui/SurfaceCard';
 
 const RADAR_API = 'https://api.rainviewer.com/public/weather-maps.json';
+const RADAR_MAX_NATIVE_ZOOM = 6;
 
 export default function CityMapCard({ city, weather, unit }) {
   const mapContainerRef = useRef(null);
@@ -30,7 +31,9 @@ export default function CityMapCard({ city, weather, unit }) {
 
     const map = L.map(mapContainerRef.current, {
       center: [city.latitude, city.longitude],
-      zoom: 8,
+      zoom: 7,
+      minZoom: 2,
+      maxZoom: 16,
       zoomControl: true,
       scrollWheelZoom: false,
     });
@@ -65,7 +68,8 @@ export default function CityMapCard({ city, weather, unit }) {
     const marker = markerRef.current;
     if (!map || !marker) return;
 
-    map.flyTo([city.latitude, city.longitude], 8, { duration: 1.1 });
+    const targetZoom = Math.min(map.getZoom() || 7, 8);
+    map.flyTo([city.latitude, city.longitude], targetZoom, { duration: 1.1 });
     marker.setLatLng([city.latitude, city.longitude]);
 
     const label =
@@ -121,7 +125,6 @@ export default function CityMapCard({ city, weather, unit }) {
     const map = mapInstanceRef.current;
     if (!map) return;
 
-    // Clear old radar layers
     radarLayersRef.current.forEach((layer) => map.removeLayer(layer));
     radarLayersRef.current = [];
 
@@ -135,6 +138,8 @@ export default function CityMapCard({ city, weather, unit }) {
       {
         opacity: 0.65,
         zIndex: 350,
+        maxNativeZoom: RADAR_MAX_NATIVE_ZOOM,
+        maxZoom: 16,
       }
     );
 
