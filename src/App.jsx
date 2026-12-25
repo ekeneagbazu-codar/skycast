@@ -1,6 +1,7 @@
 import { useEffect, useState, lazy, Suspense } from 'react';
 import { Loader2, AlertCircle } from 'lucide-react';
 import SplashScreen from './components/ui/SplashScreen';
+import DigitalClock from './components/ui/DigitalClock';
 import SearchBar from './components/weather/SearchBar';
 import CurrentWeatherHero from './components/weather/CurrentWeatherHero';
 import { DEFAULT_CITY } from './config/weatherConfig';
@@ -8,6 +9,7 @@ import { searchCities, fetchWeather } from './services/openMeteoService';
 import { loadRecentCities, saveRecentCities } from './utils/storage';
 
 const ForecastTabs = lazy(() => import('./components/weather/ForecastTabs'));
+const CityMapCard = lazy(() => import('./components/weather/CityMapCard'));
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
@@ -78,35 +80,49 @@ export default function App() {
     });
   };
 
+  const handleClearRecent = () => {
+    setRecentCities([]);
+    saveRecentCities([]);
+  };
+
   if (showSplash) {
     return <SplashScreen onComplete={() => setShowSplash(false)} />;
   }
 
   return (
     <div className="min-h-screen bg-linear-to-b from-[#061124] via-slate-950 to-slate-900 text-slate-100">
-      <div className="mx-auto flex min-h-screen max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6">
-        <header className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <img
-              src="/skycast-logo.png"
-              alt="SkyCast"
-              className="h-10 w-10 rounded-xl object-cover"
-            />
-            <span className="text-xl font-bold tracking-tight">
-              <span className="text-white">Sky</span>
-              <span className="text-sky-400">Cast</span>
-            </span>
-          </div>
-          <span className="text-xs text-slate-400">by C-Tech Solutions</span>
-        </header>
+      <div className="mx-auto flex min-h-screen max-w-5xl flex-col gap-6 px-4 pb-6 sm:px-6">
+        {/* Pinned Header + Search Bar */}
+        <div className="sticky top-0 z-40 -mx-4 flex flex-col gap-4 border-b border-white/10 bg-[#061124]/85 px-4 py-4 backdrop-blur-md sm:-mx-6 sm:px-6">
+          <header className="flex items-center justify-between">
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                window.location.reload();
+              }}
+              aria-label="Refresh SkyCast"
+              className="inline-block rounded-xl transition-transform duration-300 ease-in-out hover:scale-105"
+            >
+              <img
+                src="/skycast-logo.png"
+                alt="SkyCast"
+                className="h-24 w-30 rounded-xl object-cover ring-1 ring-sky-400/30 shadow-lg shadow-sky-500/15"
+              />
+            </a>
 
-        <SearchBar
-          onSearch={handleSearch}
-          onSelectCity={handleSelectCity}
-          results={searchResults}
-          recentCities={recentCities}
-          isSearching={isSearching}
-        />
+            <DigitalClock />
+          </header>
+
+          <SearchBar
+            onSearch={handleSearch}
+            onSelectCity={handleSelectCity}
+            onClearRecent={handleClearRecent}
+            results={searchResults}
+            recentCities={recentCities}
+            isSearching={isSearching}
+          />
+        </div>
 
         {error && (
           <div className="flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
@@ -136,6 +152,7 @@ export default function App() {
               }
             >
               <ForecastTabs weather={weather} unit={unit} />
+              <CityMapCard city={city} weather={weather} unit={unit} />
             </Suspense>
           </div>
         )}

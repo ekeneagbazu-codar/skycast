@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Search, MapPin, Loader2 } from 'lucide-react';
+import { Search, MapPin, Loader2, Trash2 } from 'lucide-react';
 import Button from '../ui/Button';
 
 export default function SearchBar({
   onSearch,
   onSelectCity,
+  onClearRecent,
   results = [],
   recentCities = [],
   isSearching = false,
@@ -62,18 +63,30 @@ export default function SearchBar({
       )}
 
       {recentCities.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs text-slate-400">Recent:</span>
-          {recentCities.map((city) => (
-            <button
-              key={`${city.latitude}-${city.longitude}`}
-              type="button"
-              onClick={() => handlePick(city)}
-              className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300 transition hover:border-sky-400/50 hover:bg-sky-500/10 hover:text-white cursor-pointer"
-            >
-              {city.name}
-            </button>
-          ))}
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs text-slate-400">Recent:</span>
+            {recentCities.map((city) => (
+              <button
+                key={`${city.latitude}-${city.longitude}`}
+                type="button"
+                onClick={() => handlePick(city)}
+                className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300 transition duration-200 ease-in-out hover:border-sky-400/50 hover:bg-sky-500/10 hover:text-white cursor-pointer"
+              >
+                {city.name}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={onClearRecent}
+            className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-xs text-slate-400 transition duration-200 ease-in-out hover:bg-red-500/10 hover:text-red-300 cursor-pointer"
+            title="Clear recent searches"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+            <span>Clear</span>
+          </button>
         </div>
       )}
     </div>

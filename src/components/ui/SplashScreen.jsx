@@ -19,13 +19,18 @@ export default function SplashScreen({ onComplete, duration = 2200 }) {
         fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      <img
-        src="/skycast-splash.png"
-        alt="SkyCast — Built by C-Tech Solutions"
-        className="w-56 sm:w-64 h-auto rounded-2xl shadow-2xl shadow-sky-500/20 animate-pulse"
-      />
-      <div className="mt-6 h-1 w-40 overflow-hidden rounded-full bg-white/10">
-        <div className="h-full w-full origin-left bg-linear-to-r from-sky-400 to-cyan-300 animate-[pulse_1.2s_ease-in-out_infinite]" />
+      <div className="relative flex items-center justify-center">
+        {/* Soft loading glow behind the logo */}
+        <div
+          aria-hidden="true"
+          className="absolute h-60 w-60 sm:h-72 sm:w-72 rounded-full bg-sky-400/25 blur-3xl animate-pulse"
+        />
+
+        <img
+          src="/skycast-splash.png"
+          alt="SkyCast — Built by C-Tech Solutions"
+          className="relative z-10 w-56 sm:w-64 h-auto rounded-2xl shadow-2xl shadow-sky-500/25 ring-1 ring-sky-300/25 animate-pulse"
+        />
       </div>
     </div>
   );

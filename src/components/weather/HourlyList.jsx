@@ -21,7 +21,7 @@ export default function HourlyList({ hourly, unit }) {
   });
 
   return (
-    <div className="flex gap-3 overflow-x-auto pb-2">
+    <div className="flex gap-3 overflow-x-auto pb-3 pt-1">
       {slots.map(({ time, temp, code, rainChance }, idx) => {
         const { Icon, accent, label } = getWeatherMeta(code);
         const date = new Date(time);
@@ -33,7 +33,7 @@ export default function HourlyList({ hourly, unit }) {
         return (
           <div
             key={time}
-            className="flex min-w-22 shrink-0 flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-4 text-center"
+            className="flex min-w-22 shrink-0 flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-4 text-center transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-sky-400/50 hover:bg-white/10 hover:shadow-lg hover:shadow-sky-500/15"
           >
             <span className="text-xs font-medium text-slate-400">
               {hourLabel}
